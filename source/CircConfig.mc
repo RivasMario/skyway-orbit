@@ -1,5 +1,6 @@
 import Toybox.Application;
 import Toybox.Application.Properties;
+import Toybox.Application.Storage;
 import Toybox.Lang;
 
 module CircConfig {
@@ -112,39 +113,131 @@ module CircConfig {
         "Moon Illum %"
     ];
 
-    function getNum(key as String, def as Number, maxVal as Number) as Number {
-        try {
-            var v = Properties.getValue(key);
-            var n = null;
-            if (v instanceof Number) {
-                n = v;
-            } else if (v instanceof String || v instanceof Float || v instanceof Double || v instanceof Long) {
-                n = v.toNumber();
+    const ALL_NUM_KEYS as Array<String> = [
+        "theme", "rim11", "rim1", "rim9", "rim7", "rim5",
+        "cornerTL", "cornerTR", "cornerBL", "cornerBR"
+    ];
+
+    const ALL_BOOL_KEYS as Array<String> = [
+        "showSec", "redAod"
+    ];
+
+    // In-memory cache avoids hitting flash storage on every 1 Hz onUpdate()
+    var _cache as Dictionary<String, Object> = {};
+
+    function parseNum(v as Object?) as Number? {
+        if (v instanceof Number) {
+            return v;
+        } else if (v instanceof String || v instanceof Float || v instanceof Double || v instanceof Long) {
+            return v.toNumber();
+        }
+        return null;
+    }
+
+    function parseBool(v as Object?) as Boolean? {
+        if (v instanceof Boolean) {
+            return v;
+        } else if (v instanceof Number) {
+            return (v != 0);
+        } else if (v instanceof String) {
+            return v.equals("true") || v.equals("1");
+        }
+        return null;
+    }
+
+    function clearCache() as Void {
+        _cache = {};
+    }
+
+    // Called from AppBase.onSettingsChanged() when Connect IQ phone app pushes new settings
+    function syncFromProperties() as Void {
+        for (var i = 0; i < ALL_NUM_KEYS.size(); i++) {
+            var k = ALL_NUM_KEYS[i];
+            try {
+                var n = parseNum(Properties.getValue(k));
+                if (n != null) {
+                    Storage.setValue("cfg_" + k, n);
+                    _cache[k] = n;
+                }
+            } catch (e) {
             }
-            if (n != null && n >= 0 && n <= maxVal) {
-                return n;
+        }
+        for (var j = 0; j < ALL_BOOL_KEYS.size(); j++) {
+            var bk = ALL_BOOL_KEYS[j];
+            try {
+                var b = parseBool(Properties.getValue(bk));
+                if (b != null) {
+                    Storage.setValue("cfg_" + bk, b);
+                    _cache[bk] = b;
+                }
+            } catch (e) {
+            }
+        }
+    }
+
+    function getNum(key as String, def as Number, maxVal as Number) as Number {
+        if (_cache.hasKey(key)) {
+            var cv = parseNum(_cache[key]);
+            if (cv != null && cv >= 0 && cv <= maxVal) {
+                return cv;
+            }
+        }
+        // 1. Check persistent Storage first (reliably written by on-watch Customize Menu2)
+        try {
+            var sv = parseNum(Storage.getValue("cfg_" + key));
+            if (sv != null && sv >= 0 && sv <= maxVal) {
+                _cache[key] = sv;
+                return sv;
             }
         } catch (e) {
         }
+        // 2. Fall back to Properties (default XML or Connect IQ phone app)
+        try {
+            var pv = parseNum(Properties.getValue(key));
+            if (pv != null && pv >= 0 && pv <= maxVal) {
+                _cache[key] = pv;
+                return pv;
+            }
+        } catch (e) {
+        }
+        _cache[key] = def;
         return def;
     }
 
     function getBool(key as String, def as Boolean) as Boolean {
+        if (_cache.hasKey(key)) {
+            var cb = parseBool(_cache[key]);
+            if (cb != null) {
+                return cb;
+            }
+        }
         try {
-            var v = Properties.getValue(key);
-            if (v instanceof Boolean) {
-                return v;
-            } else if (v instanceof Number) {
-                return (v != 0);
-            } else if (v instanceof String) {
-                return v.equals("true") || v.equals("1");
+            var sb = parseBool(Storage.getValue("cfg_" + key));
+            if (sb != null) {
+                _cache[key] = sb;
+                return sb;
             }
         } catch (e) {
         }
+        try {
+            var pb = parseBool(Properties.getValue(key));
+            if (pb != null) {
+                _cache[key] = pb;
+                return pb;
+            }
+        } catch (e) {
+        }
+        _cache[key] = def;
         return def;
     }
 
-    function setVal(key as String, val as Properties.ValueType) as Void {
+    // Writes to Storage (authoritative for on-watch Customize) + RAM cache + Properties
+    function setVal(key as String, val as Number or Boolean) as Void {
+        _cache[key] = val;
+        try {
+            Storage.setValue("cfg_" + key, val);
+        } catch (e) {
+        }
         try {
             Properties.setValue(key, val);
         } catch (e) {

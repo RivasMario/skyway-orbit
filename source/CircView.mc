@@ -74,6 +74,10 @@ class CircView extends WatchUi.WatchFace {
         _fAod   = loadVFont(dc, bold, 68);
     }
 
+    function onShow() as Void {
+        CircConfig.clearCache();
+    }
+
     function onEnterSleep() as Void {
         _lowPower = true;
         WatchUi.requestUpdate();

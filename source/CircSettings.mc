@@ -4,7 +4,7 @@ import Toybox.WatchUi;
 class CircSettingsMenu extends WatchUi.Menu2 {
 
     function initialize() {
-        Menu2.initialize({ :title => "Skyway Orbit" });
+        Menu2.initialize({ :title => "Orbit v1.2.2" });
 
         addItem(new WatchUi.MenuItem("Color Theme", CircConfig.getThemeName(), :theme, null));
         addItem(new WatchUi.MenuItem("Rim 11h (Top-L)", CircConfig.getRimName("rim11", CircConfig.RF_MGRS), :rim11, null));
