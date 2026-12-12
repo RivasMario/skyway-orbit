@@ -115,10 +115,14 @@ module CircConfig {
     function getNum(key as String, def as Number, maxVal as Number) as Number {
         try {
             var v = Properties.getValue(key);
+            var n = null;
             if (v instanceof Number) {
-                if (v >= 0 && v <= maxVal) {
-                    return v;
-                }
+                n = v;
+            } else if (v instanceof String || v instanceof Float || v instanceof Double || v instanceof Long) {
+                n = v.toNumber();
+            }
+            if (n != null && n >= 0 && n <= maxVal) {
+                return n;
             }
         } catch (e) {
         }
@@ -130,6 +134,10 @@ module CircConfig {
             var v = Properties.getValue(key);
             if (v instanceof Boolean) {
                 return v;
+            } else if (v instanceof Number) {
+                return (v != 0);
+            } else if (v instanceof String) {
+                return v.equals("true") || v.equals("1");
             }
         } catch (e) {
         }
