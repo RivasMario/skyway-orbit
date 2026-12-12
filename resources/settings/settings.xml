@@ -1,0 +1,213 @@
+<settings>
+    <setting propertyKey="@Properties.theme" title="@Strings.SetTheme">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ThYellow</listEntry>
+            <listEntry value="1">@Strings.ThOrange</listEntry>
+            <listEntry value="2">@Strings.ThCyan</listEntry>
+            <listEntry value="3">@Strings.ThAmber</listEntry>
+            <listEntry value="4">@Strings.ThRed</listEntry>
+            <listEntry value="5">@Strings.ThGreen</listEntry>
+            <listEntry value="6">@Strings.ThMono</listEntry>
+            <listEntry value="7">@Strings.ThStarbucks</listEntry>
+            <listEntry value="8">@Strings.ThTitanium</listEntry>
+            <listEntry value="9">@Strings.ThCoyote</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.rim11" title="@Strings.SetRim11">
+        <settingConfig type="list">
+            <listEntry value="14">@Strings.RfMgrs</listEntry>
+            <listEntry value="15">@Strings.RfGeo</listEntry>
+            <listEntry value="16">@Strings.RfMoon</listEntry>
+            <listEntry value="17">@Strings.RfLight</listEntry>
+            <listEntry value="18">@Strings.RfZulu</listEntry>
+            <listEntry value="19">@Strings.RfDoy</listEntry>
+            <listEntry value="0">@Strings.RfKcal</listEntry>
+            <listEntry value="1">@Strings.RfHumi</listEntry>
+            <listEntry value="2">@Strings.RfUtc</listEntry>
+            <listEntry value="3">@Strings.RfSteps</listEntry>
+            <listEntry value="4">@Strings.RfDist</listEntry>
+            <listEntry value="5">@Strings.RfBody</listEntry>
+            <listEntry value="6">@Strings.RfStress</listEntry>
+            <listEntry value="7">@Strings.RfFeel</listEntry>
+            <listEntry value="8">@Strings.RfWind</listEntry>
+            <listEntry value="9">@Strings.RfRain</listEntry>
+            <listEntry value="10">@Strings.RfBatDays</listEntry>
+            <listEntry value="11">@Strings.RfActMin</listEntry>
+            <listEntry value="12">@Strings.RfWeek</listEntry>
+            <listEntry value="13">@Strings.RfOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.rim1" title="@Strings.SetRim1">
+        <settingConfig type="list">
+            <listEntry value="14">@Strings.RfMgrs</listEntry>
+            <listEntry value="15">@Strings.RfGeo</listEntry>
+            <listEntry value="16">@Strings.RfMoon</listEntry>
+            <listEntry value="17">@Strings.RfLight</listEntry>
+            <listEntry value="18">@Strings.RfZulu</listEntry>
+            <listEntry value="19">@Strings.RfDoy</listEntry>
+            <listEntry value="0">@Strings.RfKcal</listEntry>
+            <listEntry value="1">@Strings.RfHumi</listEntry>
+            <listEntry value="2">@Strings.RfUtc</listEntry>
+            <listEntry value="3">@Strings.RfSteps</listEntry>
+            <listEntry value="4">@Strings.RfDist</listEntry>
+            <listEntry value="5">@Strings.RfBody</listEntry>
+            <listEntry value="6">@Strings.RfStress</listEntry>
+            <listEntry value="7">@Strings.RfFeel</listEntry>
+            <listEntry value="8">@Strings.RfWind</listEntry>
+            <listEntry value="9">@Strings.RfRain</listEntry>
+            <listEntry value="10">@Strings.RfBatDays</listEntry>
+            <listEntry value="11">@Strings.RfActMin</listEntry>
+            <listEntry value="12">@Strings.RfWeek</listEntry>
+            <listEntry value="13">@Strings.RfOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.rim9" title="@Strings.SetRim9">
+        <settingConfig type="list">
+            <listEntry value="14">@Strings.RfMgrs</listEntry>
+            <listEntry value="15">@Strings.RfGeo</listEntry>
+            <listEntry value="16">@Strings.RfMoon</listEntry>
+            <listEntry value="17">@Strings.RfLight</listEntry>
+            <listEntry value="18">@Strings.RfZulu</listEntry>
+            <listEntry value="19">@Strings.RfDoy</listEntry>
+            <listEntry value="0">@Strings.RfKcal</listEntry>
+            <listEntry value="1">@Strings.RfHumi</listEntry>
+            <listEntry value="2">@Strings.RfUtc</listEntry>
+            <listEntry value="3">@Strings.RfSteps</listEntry>
+            <listEntry value="4">@Strings.RfDist</listEntry>
+            <listEntry value="5">@Strings.RfBody</listEntry>
+            <listEntry value="6">@Strings.RfStress</listEntry>
+            <listEntry value="7">@Strings.RfFeel</listEntry>
+            <listEntry value="8">@Strings.RfWind</listEntry>
+            <listEntry value="9">@Strings.RfRain</listEntry>
+            <listEntry value="10">@Strings.RfBatDays</listEntry>
+            <listEntry value="11">@Strings.RfActMin</listEntry>
+            <listEntry value="12">@Strings.RfWeek</listEntry>
+            <listEntry value="13">@Strings.RfOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.rim7" title="@Strings.SetRim7">
+        <settingConfig type="list">
+            <listEntry value="14">@Strings.RfMgrs</listEntry>
+            <listEntry value="15">@Strings.RfGeo</listEntry>
+            <listEntry value="16">@Strings.RfMoon</listEntry>
+            <listEntry value="17">@Strings.RfLight</listEntry>
+            <listEntry value="18">@Strings.RfZulu</listEntry>
+            <listEntry value="19">@Strings.RfDoy</listEntry>
+            <listEntry value="0">@Strings.RfKcal</listEntry>
+            <listEntry value="1">@Strings.RfHumi</listEntry>
+            <listEntry value="2">@Strings.RfUtc</listEntry>
+            <listEntry value="3">@Strings.RfSteps</listEntry>
+            <listEntry value="4">@Strings.RfDist</listEntry>
+            <listEntry value="5">@Strings.RfBody</listEntry>
+            <listEntry value="6">@Strings.RfStress</listEntry>
+            <listEntry value="7">@Strings.RfFeel</listEntry>
+            <listEntry value="8">@Strings.RfWind</listEntry>
+            <listEntry value="9">@Strings.RfRain</listEntry>
+            <listEntry value="10">@Strings.RfBatDays</listEntry>
+            <listEntry value="11">@Strings.RfActMin</listEntry>
+            <listEntry value="12">@Strings.RfWeek</listEntry>
+            <listEntry value="13">@Strings.RfOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.rim5" title="@Strings.SetRim5">
+        <settingConfig type="list">
+            <listEntry value="14">@Strings.RfMgrs</listEntry>
+            <listEntry value="15">@Strings.RfGeo</listEntry>
+            <listEntry value="16">@Strings.RfMoon</listEntry>
+            <listEntry value="17">@Strings.RfLight</listEntry>
+            <listEntry value="18">@Strings.RfZulu</listEntry>
+            <listEntry value="19">@Strings.RfDoy</listEntry>
+            <listEntry value="0">@Strings.RfKcal</listEntry>
+            <listEntry value="1">@Strings.RfHumi</listEntry>
+            <listEntry value="2">@Strings.RfUtc</listEntry>
+            <listEntry value="3">@Strings.RfSteps</listEntry>
+            <listEntry value="4">@Strings.RfDist</listEntry>
+            <listEntry value="5">@Strings.RfBody</listEntry>
+            <listEntry value="6">@Strings.RfStress</listEntry>
+            <listEntry value="7">@Strings.RfFeel</listEntry>
+            <listEntry value="8">@Strings.RfWind</listEntry>
+            <listEntry value="9">@Strings.RfRain</listEntry>
+            <listEntry value="10">@Strings.RfBatDays</listEntry>
+            <listEntry value="11">@Strings.RfActMin</listEntry>
+            <listEntry value="12">@Strings.RfWeek</listEntry>
+            <listEntry value="13">@Strings.RfOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.cornerTL" title="@Strings.SetCornerTL">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.CbBt</listEntry>
+            <listEntry value="1">@Strings.CbNotif</listEntry>
+            <listEntry value="2">@Strings.CbDnd</listEntry>
+            <listEntry value="3">@Strings.CbStepGoal</listEntry>
+            <listEntry value="4">@Strings.CbBody</listEntry>
+            <listEntry value="5">@Strings.CbStress</listEntry>
+            <listEntry value="6">@Strings.CbActMin</listEntry>
+            <listEntry value="7">@Strings.CbAlarms</listEntry>
+            <listEntry value="8">@Strings.CbRain</listEntry>
+            <listEntry value="10">@Strings.CbMoon</listEntry>
+            <listEntry value="9">@Strings.CbOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.cornerTR" title="@Strings.SetCornerTR">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.CbBt</listEntry>
+            <listEntry value="1">@Strings.CbNotif</listEntry>
+            <listEntry value="2">@Strings.CbDnd</listEntry>
+            <listEntry value="3">@Strings.CbStepGoal</listEntry>
+            <listEntry value="4">@Strings.CbBody</listEntry>
+            <listEntry value="5">@Strings.CbStress</listEntry>
+            <listEntry value="6">@Strings.CbActMin</listEntry>
+            <listEntry value="7">@Strings.CbAlarms</listEntry>
+            <listEntry value="8">@Strings.CbRain</listEntry>
+            <listEntry value="10">@Strings.CbMoon</listEntry>
+            <listEntry value="9">@Strings.CbOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.cornerBL" title="@Strings.SetCornerBL">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.CbBt</listEntry>
+            <listEntry value="1">@Strings.CbNotif</listEntry>
+            <listEntry value="2">@Strings.CbDnd</listEntry>
+            <listEntry value="3">@Strings.CbStepGoal</listEntry>
+            <listEntry value="4">@Strings.CbBody</listEntry>
+            <listEntry value="5">@Strings.CbStress</listEntry>
+            <listEntry value="6">@Strings.CbActMin</listEntry>
+            <listEntry value="7">@Strings.CbAlarms</listEntry>
+            <listEntry value="8">@Strings.CbRain</listEntry>
+            <listEntry value="10">@Strings.CbMoon</listEntry>
+            <listEntry value="9">@Strings.CbOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.cornerBR" title="@Strings.SetCornerBR">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.CbBt</listEntry>
+            <listEntry value="1">@Strings.CbNotif</listEntry>
+            <listEntry value="2">@Strings.CbDnd</listEntry>
+            <listEntry value="3">@Strings.CbStepGoal</listEntry>
+            <listEntry value="4">@Strings.CbBody</listEntry>
+            <listEntry value="5">@Strings.CbStress</listEntry>
+            <listEntry value="6">@Strings.CbActMin</listEntry>
+            <listEntry value="7">@Strings.CbAlarms</listEntry>
+            <listEntry value="8">@Strings.CbRain</listEntry>
+            <listEntry value="10">@Strings.CbMoon</listEntry>
+            <listEntry value="9">@Strings.CbOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.showSec" title="@Strings.SetShowSec">
+        <settingConfig type="boolean"/>
+    </setting>
+
+    <setting propertyKey="@Properties.redAod" title="@Strings.SetRedAod">
+        <settingConfig type="boolean"/>
+    </setting>
+</settings>

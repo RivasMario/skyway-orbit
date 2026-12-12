@@ -1,0 +1,59 @@
+<resources>
+    <string id="AppName">Skyway Orbit</string>
+    <string id="SetTheme">Color Theme</string>
+    <string id="SetRim11">Rim 11h (Top-Left)</string>
+    <string id="SetRim1">Rim 1h (Top-Right)</string>
+    <string id="SetRim9">Rim 9h (Left)</string>
+    <string id="SetRim7">Rim 7h (Bottom-Left)</string>
+    <string id="SetRim5">Rim 5h (Bottom-Right)</string>
+    <string id="SetCornerTL">Corner 10:30</string>
+    <string id="SetCornerTR">Corner 1:30</string>
+    <string id="SetCornerBL">Corner 7:30</string>
+    <string id="SetCornerBR">Corner 4:30</string>
+    <string id="SetShowSec">Show Seconds</string>
+    <string id="SetRedAod">Red-Only Always-On (NVG Safe)</string>
+
+    <string id="ThYellow">Classic Yellow</string>
+    <string id="ThOrange">Fenix Orange &amp; Cyan</string>
+    <string id="ThCyan">Cyber Cyan &amp; Coral</string>
+    <string id="ThAmber">Tactical Amber</string>
+    <string id="ThRed">Night Ops Red</string>
+    <string id="ThGreen">Phosphor Green</string>
+    <string id="ThMono">Stealth Mono + Red</string>
+    <string id="ThStarbucks">Starbucks Steel &amp; Green</string>
+    <string id="ThTitanium">Titanium Slate Gray</string>
+    <string id="ThCoyote">Coyote FDE &amp; Olive</string>
+
+    <string id="RfKcal">Calories (KCAL)</string>
+    <string id="RfHumi">Humidity (HUMI)</string>
+    <string id="RfUtc">UTC Time</string>
+    <string id="RfSteps">Steps</string>
+    <string id="RfDist">Distance</string>
+    <string id="RfBody">Body Battery</string>
+    <string id="RfStress">Stress</string>
+    <string id="RfFeel">Feels Like</string>
+    <string id="RfWind">Wind Speed</string>
+    <string id="RfRain">Rain Chance %</string>
+    <string id="RfBatDays">Battery Days</string>
+    <string id="RfActMin">Active Min / Wk</string>
+    <string id="RfWeek">Week Number</string>
+    <string id="RfOff">Off (Blank)</string>
+    <string id="RfMgrs">MGRS Grid (1 km)</string>
+    <string id="RfGeo">Geo Coords (Lat/Lon)</string>
+    <string id="RfMoon">Moon Illumination %</string>
+    <string id="RfLight">BMNT / EENT / Sun</string>
+    <string id="RfZulu">Zulu Time (HHMMZ)</string>
+    <string id="RfDoy">Julian Day (DOY)</string>
+
+    <string id="CbBt">Bluetooth</string>
+    <string id="CbNotif">Notifications</string>
+    <string id="CbDnd">Do Not Disturb</string>
+    <string id="CbStepGoal">Step Goal Ring</string>
+    <string id="CbBody">Body Battery Ring</string>
+    <string id="CbStress">Stress Ring</string>
+    <string id="CbActMin">Active Min Ring</string>
+    <string id="CbAlarms">Alarms</string>
+    <string id="CbRain">Rain % Ring</string>
+    <string id="CbOff">Off (Blank)</string>
+    <string id="CbMoon">Moon Illumination Ring</string>
+</resources>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skyway Orbit — Open-Source Tactical AMOLED Watch Face for Garmin vívoactive 6</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b0f16; color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 32px 24px 72px; line-height: 1.55; max-width: 1240px; margin: 0 auto;
+  }
+  .hero {
+    background: linear-gradient(135deg, #111824 0%, #172033 100%);
+    border: 1px solid #2a3447; border-radius: 20px;
+    padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 36px;
+    align-items: center; justify-content: space-between; margin-bottom: 36px;
+  }
+  .hero-left { flex: 1 1 460px; }
+  .brand { color: #00d8ff; font-weight: 800; letter-spacing: 2px; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: 40px; margin: 6px 0 12px; color: #fff; letter-spacing: -0.5px; }
+  .tagline { color: #a5b2c4; font-size: 16px; margin-bottom: 20px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .pill {
+    font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+    background: #0d1117; border: 1px solid #30363d; color: #c9d1d9;
+  }
+  .pill.orange { border-color: #ff550088; color: #ff8040; }
+  .pill.cyan   { border-color: #00d8ff66; color: #00d8ff; }
+  .pill.green  { border-color: #00b85c88; color: #00d86e; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 10px; font-weight: 700;
+    font-size: 14px; text-decoration: none; transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn.primary { background: #ff5500; color: #fff; }
+  .btn.secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+  .hero-right { flex: 0 0 320px; display: flex; justify-content: center; }
+  .hero-right img { width: 310px; border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,0.7); }
+
+  h2 { font-size: 22px; color: #fff; margin: 38px 0 16px; display: flex; align-items: center; gap: 10px; }
+  h2 span.bar { display: inline-block; width: 5px; height: 22px; background: #ff5500; border-radius: 3px; }
+
+  .grid-10 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  .card {
+    background: #131924; border: 1px solid #263042; border-radius: 14px;
+    padding: 16px; display: flex; flex-direction: column; align-items: center;
+  }
+  .card img { width: 100%; max-width: 240px; border-radius: 12px; display: block; margin-bottom: 12px; }
+  .card h3 { font-size: 15px; color: #f0f6fc; margin-bottom: 3px; text-align: center; }
+  .card p { font-size: 12px; color: #94a3b8; text-align: center; }
+  .swatches { display: flex; gap: 6px; margin-top: 8px; }
+  .sw { width: 13px; height: 13px; border-radius: 50%; border: 1px solid #ffffff33; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .feat {
+    background: #131924; border: 1px solid #263042; border-radius: 14px; padding: 20px 22px;
+  }
+  .feat h3 { font-size: 15px; color: #00d8ff; margin-bottom: 8px; }
+  .feat ul { padding-left: 18px; font-size: 13.5px; color: #cbd5e1; }
+  .feat li { margin: 5px 0; }
+
+  .install {
+    background: #131b29; border: 1px solid #2a3950; border-left: 5px solid #00d8ff;
+    border-radius: 12px; padding: 20px 24px;
+  }
+  .install ol { padding-left: 20px; font-size: 14px; color: #e2e8f0; }
+  .install li { margin: 8px 0; }
+  code { background: #0b0f16; padding: 2px 6px; border-radius: 4px; color: #79c0ff; font-size: 12.5px; }
+  footer {
+    margin-top: 48px; padding-top: 20px; border-top: 1px solid #1e293b;
+    color: #64748b; font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  a { color: #00d8ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="brand">Skyway Labs &bull; Open Source (MIT)</div>
+      <h1>Skyway Orbit</h1>
+      <div class="tagline">Tactical &amp; telemetry AMOLED watch face built natively in Monkey C for the Garmin <b>vívoactive 6</b> (390&times;390). 100% free, zero ads, zero unlock codes—built to customize directly on your wrist.</div>
+      <div class="pills">
+        <span class="pill orange">v1.2.0 &bull; Connect IQ 9.3</span>
+        <span class="pill cyan">MGRS Grid &bull; Geo Coords &bull; BMNT/EENT</span>
+        <span class="pill green">10 AMOLED Colorways</span>
+        <span class="pill">20 Rim Fields</span>
+        <span class="pill">11 Corner Rings</span>
+        <span class="pill">NVG Red-Only AOD</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="https://github.com/RivasMario/skyway-orbit">View Source on GitHub</a>
+        <a class="btn secondary" href="https://github.com/RivasMario/skyway-orbit/releases">Download Releases (.prg / .iq)</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="images/theme_1.png" alt="Skyway Orbit on Garmin vivoactive 6">
+    </div>
+  </div>
+
+  <h2><span class="bar"></span>10 Built-In AMOLED Colorways (Switchable On-Watch)</h2>
+  <div class="grid-10">
+    <div class="card" style="border-color:#ff550088;">
+      <img src="images/theme_1.png" alt="Fenix Orange and Cyan">
+      <h3>Fenix Orange &amp; Cyan</h3>
+      <p>Default high-contrast tactical theme</p>
+      <div class="swatches"><span class="sw" style="background:#FF5500"></span><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#00D8FF"></span></div>
+    </div>
+    <div class="card" style="border-color:#00b85c88;">
+      <img src="images/theme_7.png" alt="Starbucks Steel and Green">
+      <h3>Starbucks Steel &amp; Green</h3>
+      <p>Emerald ceramic green + brushed steel gray</p>
+      <div class="swatches"><span class="sw" style="background:#00B85C"></span><span class="sw" style="background:#A8B3C2"></span><span class="sw" style="background:#F4F7FA"></span></div>
+    </div>
+    <div class="card">
+      <img src="images/theme_8.png" alt="Titanium Slate Gray">
+      <h3>Titanium Slate Gray</h3>
+      <p>Brushed titanium silver &amp; gunmetal slate</p>
+      <div class="swatches"><span class="sw" style="background:#B8C2CC"></span><span class="sw" style="background:#8494A7"></span><span class="sw" style="background:#FFFFFF"></span></div>
+    </div>
+    <div class="card">
+      <img src="images/theme_9.png" alt="Coyote FDE and Olive">
+      <h3>Coyote FDE &amp; Olive</h3>
+      <p>Flat Dark Earth tan + OD olive accents</p>
+      <div class="swatches"><span class="sw" style="background:#D4A359"></span><span class="sw" style="background:#7DA34A"></span><span class="sw" style="background:#F2E6D0"></span></div>
+    </div>
+    <div class="card">
+      <img src="images/theme_0.png" alt="Classic Yellow">
+      <h3>Classic Yellow</h3>
+      <p>High-visibility yellow, white &amp; red</p>
+      <div class="swatches"><span class="sw" style="background:#FFE600"></span><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#FF3030"></span></div>
+    </div>
+    <div class="card">
+      <img src="images/theme_2.png" alt="Cyber Cyan and Coral">
+      <h3>Cyber Cyan &amp; Coral</h3>
+      <p>Electric cyan, hot coral &amp; violet rings</p>
+      <div class="swatches"><span class="sw" style="background:#00E5FF"></span><span class="sw" style="background:#FF2E63"></span><span class="sw" style="background:#A855F7"></span></div>
+    </div>
+    <div class="card">
+      <img src="images/theme_3.png" alt="Tactical Amber">
+      <h3>Tactical Amber</h3>
+      <p>Warm low-glare amber &amp; cream</p>
+      <div class="swatches"><span class="sw" style="background:#FF9900"></span><span class="sw" style="background:#FFE8C2"></span><span class="sw" style="background:#FF4500"></span></div>
+    </div>
+    <div class="card">
+      <img src="images/theme_4.png" alt="Night Ops Red">
+      <h3>Night Ops Red</h3>
+      <p>Crimson &amp; silver low-glare night ops</p>
+      <div class="swatches"><span class="sw" style="background:#FF2A2A"></span><span class="sw" style="background:#D8D8D8"></span><span class="sw" style="background:#B01818"></span></div>
+    </div>
+    <div class="card">
+      <img src="images/theme_5.png" alt="Phosphor Green">
+      <h3>Phosphor Green</h3>
+      <p>Neon green primary with amber accents</p>
+      <div class="swatches"><span class="sw" style="background:#00FF66"></span><span class="sw" style="background:#FFB000"></span><span class="sw" style="background:#00D8AA"></span></div>
+    </div>
+    <div class="card">
+      <img src="images/theme_6.png" alt="Stealth Mono">
+      <h3>Stealth Mono + Red</h3>
+      <p>Crisp monochrome with a single red pop</p>
+      <div class="swatches"><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#9A9A9A"></span><span class="sw" style="background:#FF3030"></span></div>
+    </div>
+  </div>
+
+  <h2><span class="bar"></span>Tactical, Outdoor &amp; Fitness Telemetry</h2>
+  <div class="features">
+    <div class="feat">
+      <h3>Tactical &amp; Field Navigation (Zero Extra GPS Drain)</h3>
+      <ul>
+        <li><b>WGS84 MGRS Grid (1 km):</b> Full UTM + 100 km digraph math (e.g. <code>15S UD 43 02</code>) with Norway/Svalbard zone rules.</li>
+        <li><b>Geo Coordinates:</b> Compact decimal degrees (e.g. <code>38.86N 94.80W</code>) with automatic rim font scaling.</li>
+        <li><b>BMNT / Sunrise / Sunset / EENT:</b> Live NOAA solar zenith calculations (96&deg; civil twilight &amp; 90.83&deg; sun) showing the next light event.</li>
+        <li><b>Military Zulu &amp; Julian DOY:</b> <code>ZULU HHMMZ</code> + Day of Year (<code>DOY 001–366</code>).</li>
+        <li><b>Lunar Illumination % &amp; Disc:</b> Real synodic lunar phase disc inside the Date card plus numeric <code>MOON %</code> rim gauge &amp; corner ring.</li>
+        <li><b>Persistent Fix Cache:</b> Reads last Activity/Position/Weather fix and caches it in on-watch <code>Storage</code> so coords stay populated 24/7.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h3>20 Swappable Curved Rim Gauges</h3>
+      <ul>
+        <li>Native vector radial typography (<code>drawRadialText</code>) with live goal/percentage progress arcs underneath.</li>
+        <li><b>Tactical:</b> MGRS Grid, Geo Coords, BMNT/EENT, Zulu Time, Moon Illumination %, Julian DOY.</li>
+        <li><b>Health &amp; Activity:</b> Steps, Distance, Calories, Body Battery, Stress, Weekly Active Minutes.</li>
+        <li><b>Weather &amp; System:</b> Humidity, Feels Like, Wind Speed, Rain Chance %, Battery Days Left, UTC Time, Week #, or Off.</li>
+      </ul>
+    </div>
+    <div class="feat">
+      <h3>11 Corner Rings &amp; AMOLED Night Ops</h3>
+      <ul>
+        <li><b>Swappable Corners:</b> Bluetooth, Notifications, Body Battery Ring, Step Goal Ring, Moon Illumination Ring, Do Not Disturb, Stress Ring, Active Min Ring, Alarms, Rain % Ring, or Off.</li>
+        <li><b>NVG Red-Only AOD:</b> Optional toggle locks burn-in-safe Always-On Display to dark tactical red (<code>#660000</code>) regardless of daytime colorway.</li>
+        <li><b>On-Watch Customize Menu:</b> Native touchscreen <code>Menu2</code> works 100% offline even on USB-sideloaded <code>.prg</code> builds.</li>
+        <li><b>Show Seconds Toggle:</b> Hide seconds for a cleaner dial and extra battery life.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="bar"></span>Build &amp; Install (Free)</h2>
+  <div class="install">
+    <ol>
+      <li><b>USB Sideload:</b> Grab <code>skyway-orbit.prg</code> from <a href="https://github.com/RivasMario/skyway-orbit/releases">GitHub Releases</a> (or build locally with <code>.\build.ps1 -Release</code>), plug in your vívoactive 6, and copy it into <code>GARMIN\APPS</code>.</li>
+      <li><b>Build From Source:</b> Install the free <a href="https://developer.garmin.com/connect-iq/sdk/">Garmin Connect IQ SDK Manager</a>, activate SDK 9.3+, download the <b>vívoactive 6</b> device pack, generate a developer key, and run <code>.\build.ps1</code>.</li>
+      <li><b>Customize On-Watch:</b> Press &amp; hold the touchscreen &rarr; <b>Watch Face &rarr; Skyway Orbit &rarr; Customize</b> to swap any colorway, rim field, corner ring, seconds, or Red-Only AOD.</li>
+    </ol>
+  </div>
+
+  <footer>
+    <div>&copy; 2026 Skyway Labs &bull; Released under the MIT License</div>
+    <div><a href="https://github.com/RivasMario/skyway-orbit">github.com/RivasMario/skyway-orbit</a></div>
+  </footer>
+
+</body>
+</html>

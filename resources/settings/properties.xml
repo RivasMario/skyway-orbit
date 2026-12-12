@@ -1,0 +1,14 @@
+<properties>
+    <property id="theme" type="number">1</property>
+    <property id="rim11" type="number">14</property>
+    <property id="rim1" type="number">17</property>
+    <property id="rim9" type="number">18</property>
+    <property id="rim7" type="number">15</property>
+    <property id="rim5" type="number">16</property>
+    <property id="cornerTL" type="number">0</property>
+    <property id="cornerTR" type="number">1</property>
+    <property id="cornerBL" type="number">4</property>
+    <property id="cornerBR" type="number">3</property>
+    <property id="showSec" type="boolean">true</property>
+    <property id="redAod" type="boolean">true</property>
+</properties>

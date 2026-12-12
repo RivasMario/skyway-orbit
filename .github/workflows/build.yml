@@ -1,0 +1,48 @@
+name: Build Skyway Orbit
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: kalemena/connectiq:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decode developer key
+        env:
+          GARMIN_DEV_KEY_B64: ${{ secrets.GARMIN_DEV_KEY_B64 }}
+        run: |
+          if [ -n "$GARMIN_DEV_KEY_B64" ]; then
+            echo "$GARMIN_DEV_KEY_B64" | base64 -d > developer_key.der
+          else
+            openssl genrsa -out developer_key.pem 4096
+            openssl pkcs8 -topk8 -inform PEM -outform DER -in developer_key.pem -out developer_key.der -nocrypt
+          fi
+
+      - name: Build release PRG and IQ package
+        run: |
+          mkdir -p bin
+          monkeyc -d vivoactive6 -f monkey.jungle -o bin/skyway-orbit.prg -y developer_key.der -l 3 -w -r
+          monkeyc -e -f monkey.jungle -o bin/skyway-orbit.iq -y developer_key.der -l 3 -w -r
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: skyway-orbit-vivoactive6
+          path: |
+            bin/skyway-orbit.prg
+            bin/skyway-orbit.iq
+
+      - name: Attach to GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            bin/skyway-orbit.prg
+            bin/skyway-orbit.iq
